@@ -1,0 +1,20 @@
+# Git
+.git
+.gitignore
+
+# Go binaries
+main
+*.exe
+
+# Local Environment
+.env
+
+# Temporary files
+*.pdf
+tmp/
+
+# Documentation
+README.md
+
+# Go build cache and vendor
+vendor/

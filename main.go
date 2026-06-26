@@ -6,15 +6,19 @@ import (
 	"log"
 	"net/http"
 	"time"
-
+       
+	"github.com/joho/godotenv"
 	"go-order-service_01/db"
 	"go-order-service_01/order"
 )
 
 func main() {
+	// Load environment variables from .env file
+	_ = godotenv.Load()
+
 	// ১. ডাটাবেজ কানেকশন শুরু
 	db.InitDB()
-	// অ্যাপ বন্ধ হওয়ার সময় ডাটাবেজ কানেকশন ক্লোজ করা
+	// অ্যাপ বন্ধ হওয়ার সময় ডাটাবেজ কানেকশন ক্লোজ করা
 	if db.Conn != nil {
 		defer db.Conn.Close()
 	}

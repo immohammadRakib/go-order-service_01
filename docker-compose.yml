@@ -1,0 +1,13 @@
+go-order-service:
+  build: .
+  container_name: go-order-service
+  ports:
+    - "3001:3001"
+  environment:
+    - DB_URL=postgres://postgres:1234@ecom-postgres:5432/order_db
+    - KAFKA_BROKER=ecom-kafka:9092
+    - EMAIL_USER=${EMAIL_USER}
+    - EMAIL_PASS=${EMAIL_PASS}
+  depends_on:
+    - ecom-postgres
+    - ecom-kafka
